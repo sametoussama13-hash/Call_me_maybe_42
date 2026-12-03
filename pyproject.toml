@@ -1,0 +1,27 @@
+[project]
+name = "call-me-maybe-42"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "samet", email = "sametoussama13@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "llm-sdk",
+]
+
+[project.scripts]
+call-me-maybe-42 = "call_me_maybe_42:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "llm_sdk",
+]
+
+[tool.uv.sources]
+llm-sdk = { workspace = true, editable = true }
