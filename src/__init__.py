@@ -1,3 +1,3 @@
-from .parsing_file.parsing import Input, parsing
+from .parsing_file.args_parser import args_parser
 
-__all__: list[str] = ["Input", "parsing"]
+__all__: list[str] = ["args_parser"]

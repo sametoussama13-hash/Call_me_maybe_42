@@ -3,10 +3,11 @@ PYTHON = $(VENV)/bin/python3
 
 install:
 	uv add --editable ./llm_sdk
+	uv add pydantic numpy flake8 mypy
 	uv sync
 
 run:
-	$(PYTHON) main.py
+	uv run $(PYTHON) -m src
 
 debug:
 	$(Python) -m pdb main.py
@@ -17,8 +18,8 @@ lint:
 	--disallow-untyped-defs --check-untyped-defs .
 
 lint-strict: 
-	$(PYTHON) -m flake8 --strict .
-	$(PYTHON) - m mypy --strict .
+	$(PYTHON) -m flake8 .
+	$(PYTHON) -m mypy --strict .
 
 clean:
 	find . -name "__pycache__" -type d -exec rm -rd {} +

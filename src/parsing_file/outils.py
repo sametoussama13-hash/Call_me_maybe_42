@@ -1,9 +1,10 @@
 from pathlib import Path
 import json
 import sys
+from typing import Any
 
 
-def read_json(path: Path) -> dict | None:
+def read_json(path: Path) -> Any:
     """Read json file."""
     try:
         with path.open(encoding="UTF-8") as file:

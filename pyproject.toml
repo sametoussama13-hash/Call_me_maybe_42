@@ -8,15 +8,12 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
+    "flake8>=7.5.0",
     "llm-sdk",
+    "mypy>=2.4.1",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
 ]
-
-[project.scripts]
-call-me-maybe-42 = "call_me_maybe_42:main"
-
-[build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"
 
 [tool.uv.workspace]
 members = [

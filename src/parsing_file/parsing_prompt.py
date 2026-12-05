@@ -1,6 +1,7 @@
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, TypeAdapter
 from .outils import read_json
 from pathlib import Path
+from typing import Any
 
 
 class Prompt(BaseModel):
@@ -9,14 +10,8 @@ class Prompt(BaseModel):
     prompt: str = Field(...)
 
 
-def parsing_prompt(path: Path) -> list[dict[str, str]]:
+def parsing_prompt(path: Path) -> Any:
     """Parsing prompt."""
-    prompt_list: list[Prompt] = []
+    adapter: TypeAdapter = TypeAdapter(list[Prompt])
     prompt_json = read_json(path)
-    for prompt in prompt_json:
-        try:
-            p = Prompt(**prompt)
-            prompt_list.append(p)
-        except ValidationError as e:
-            print(f"prompt error: {e}")
-    return prompt_list
+    return adapter.validate_python(prompt_json)
