@@ -14,8 +14,8 @@ class Function(BaseModel):
     returns: TypeParameter = Field(...)
 
 
-def parsing_func(path: Path) -> Any:
+def parsing_func(path: Path) -> list[Function]:
     """Parsing function."""
     adapter = TypeAdapter(list[Function])
-    func_json: dict[str, dict[str, dict[str, str]]] = read_json(path)
+    func_json: Any = read_json(path)
     return adapter.validate_python(func_json)

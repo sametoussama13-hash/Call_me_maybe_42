@@ -10,7 +10,7 @@ run:
 	uv run $(PYTHON) -m src
 
 debug:
-	$(Python) -m pdb main.py
+	uv run $(Python) -m pdb src
 
 lint: 
 	$(PYTHON) -m flake8 .

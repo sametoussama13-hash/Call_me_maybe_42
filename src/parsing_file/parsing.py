@@ -2,7 +2,6 @@ import sys
 from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError
 from . import parsing_prompt, Prompt, Function, parsing_func
-from typing import Any
 import argparse
 
 
