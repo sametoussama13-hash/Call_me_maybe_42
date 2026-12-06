@@ -5,21 +5,21 @@ from . import parsing_prompt, Prompt, Function, parsing_func
 import argparse
 
 
-class Input(BaseModel):
+class Config(BaseModel):
     """Class Input."""
 
     prompts: list[Prompt] = Field(...)
     functions: list[Function] = Field(..., min_length=1)
 
 
-def parsing(args: argparse.Namespace) -> Input:
+def parsing(args: argparse.Namespace) -> Config:
     """Parsing list prompts and list functions."""
     try:
         path_function: Path = Path(args.functions_definition)
         path_prompt: Path = Path(args.input)
         prompt_list: list[Prompt] = parsing_prompt(path_prompt)
         func_list: list[Function] = parsing_func(path_function)
-        return Input(prompts=prompt_list, functions=func_list)
+        return Config(prompts=prompt_list, functions=func_list)
 
     except ValidationError as e:
         print(e)

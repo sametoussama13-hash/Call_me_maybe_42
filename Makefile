@@ -2,6 +2,8 @@ VENV = .venv
 PYTHON = $(VENV)/bin/python3
 
 install:
+	@echo "Install dependencies..."
+	@test -f pyproject.toml || uv init
 	uv add --editable ./llm_sdk
 	uv add pydantic numpy flake8 mypy
 	uv sync
@@ -29,3 +31,5 @@ clean:
 
 fclean: clean
 	rm -rf $(VENV)
+	rm -f pyproject.toml
+	rm -f uv.lock

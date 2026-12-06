@@ -15,6 +15,13 @@ dependencies = [
     "pydantic>=2.14.4",
 ]
 
+[project.scripts]
+call-me-maybe-42 = "call_me_maybe_42:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
 [tool.uv.workspace]
 members = [
     "llm_sdk",
